@@ -1,0 +1,27 @@
+name: Build WBCW OS ISO
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libera spazio disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
+          df -h /
+      - name: Build ISO
+        run: chmod +x build/build.sh build/config/hooks/live/*.chroot && ./build/build.sh
+      - name: Salva ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: wbcw-os-iso
+          path: build/*.iso
+          if-no-files-found: ignore
+      - name: Salva log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build/build.log
+          if-no-files-found: ignore
