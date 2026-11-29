@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+wget -qO- https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor > /etc/apt/trusted.gpg.d/google-chrome.gpg
+apt-get update && apt-get install -y google-chrome-stable
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/wbcw/wbcw.plymouth 200
+update-alternatives --set default.plymouth /usr/share/plymouth/themes/wbcw/wbcw.plymouth
+sed -i '/^GRUB_THEME=/d;/^GRUB_DISTRIBUTOR=/d' /etc/default/grub
+printf 'GRUB_THEME=/usr/share/grub/themes/wbcw/theme.txt\nGRUB_DISTRIBUTOR="WBCW OS"\nGRUB_CMDLINE_LINUX_DEFAULT="quiet splash"\n' >> /etc/default/grub
+ufw --force enable || true
+systemctl enable apparmor unattended-upgrades || true
+sed -i 's/^NAME=.*/NAME="WBCW OS"/;s/^PRETTY_NAME=.*/PRETTY_NAME="WBCW OS 1.0"/' /etc/os-release
+update-initramfs -u

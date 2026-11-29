@@ -1,0 +1,23 @@
+---
+componentName: wbcw
+welcomeStyleCalamares: true
+strings:
+  productName: WBCW OS
+  shortProductName: WBCW
+  version: 1.0
+  shortVersion: 1.0
+  versionedName: WBCW OS 1.0
+  shortVersionedName: WBCW 1.0
+  bootloaderEntryName: WBCW OS
+  productUrl: https://example.invalid/wbcw
+  supportUrl: https://example.invalid/wbcw/support
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  productWelcome: "logo.png"
+style:
+  sidebarBackground: "#0a0014"
+  sidebarText: "#cfc0e8"
+  sidebarTextSelect: "#ffffff"
+  sidebarTextHighlight: "#8a2be2"
+slideshow: "show.qml"

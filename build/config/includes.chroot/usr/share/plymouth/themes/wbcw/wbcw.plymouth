@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=WBCW OS
+Description=Boot animation with the official WBCW OS logo
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/wbcw
+ScriptFile=/usr/share/plymouth/themes/wbcw/wbcw.script
